@@ -31,7 +31,7 @@ bool	check_is_dead(t_philo *ph)
 	{
 		if (philo_dead(&ph[i], ph[i].args->time_to_die))
 		{
-			print_message(ph, DEAD);
+			print_message(&ph[i], DEAD);
 			pthread_mutex_lock(ph[i].end_lock);
 			*ph->dead = 1;
 			pthread_mutex_unlock(ph[i].end_lock);
